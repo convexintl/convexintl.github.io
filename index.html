@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Developer — PLC · CPU · IP | Convexintl</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<meta property="og:title" content="Developer — PLC · CPU · IP | Convexintl">
+<meta property="og:description" content="Мультяшный Developer: программирование PLC, настройка CPU и IP в монтажных шкафах. Jira, Linear, GitBook.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://convexintl.github.io/">
 <meta name="description" content="Developer-колонка электромонтажа Convexintl: программирование и настройка PLC, CPU и IP в монтажных шкафах. Jira, Linear, GitHub Pages.">
 <style>
   *{box-sizing:border-box}
@@ -51,17 +56,32 @@
   body.night footer{background:#ffd60a;color:#1d1b4b}
   body.night footer a{color:#7c3aed}
   @media (prefers-reduced-motion:reduce){.bolt,.mascot{animation:none}}
+
+  html{scroll-behavior:smooth}
+  h2{scroll-margin-top:110px}
+  nav.menu{position:sticky;top:10px;z-index:55;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,.88);border:3px solid #1d1b4b;border-radius:999px;padding:8px 12px;box-shadow:5px 5px 0 #1d1b4b;margin-bottom:26px;backdrop-filter:blur(4px)}
+  nav.menu a{text-decoration:none;font-weight:900;color:#1d1b4b;background:#ffd60a;border:2px solid #1d1b4b;border-radius:999px;padding:.25rem .8rem;font-size:.92rem}
+  nav.menu a:nth-child(3n+2){background:#4ade80}nav.menu a:nth-child(3n){background:#f9a8d4}
+  nav.menu a:hover{background:#ff2e88;color:#fff}
+  body.night nav.menu{background:rgba(36,31,94,.92);border-color:#ffd60a;box-shadow:5px 5px 0 #ffd60a}
+  #topBtn{position:fixed;right:16px;bottom:44px;z-index:60;width:56px;height:56px;border-radius:50%;font-size:26px;font-weight:900;background:#ff2e88;color:#fff;border:3px solid #1d1b4b;box-shadow:4px 4px 0 #1d1b4b;cursor:pointer;display:none}
+  pre.tpl{background:#1d1b4b;color:#a5f3fc;border:3px solid #1d1b4b;border-radius:16px;padding:14px 16px;overflow:auto;font-size:.92rem;white-space:pre-wrap}
+  .copyBtn{font:inherit;font-weight:900;background:#4ade80;color:#1d1b4b;border:3px solid #1d1b4b;border-radius:999px;padding:.45rem 1.1rem;box-shadow:4px 4px 0 #1d1b4b;cursor:pointer}
 </style>
 </head>
 <body>
+<button id="topBtn" type="button" title="Наверх">⬆️</button>
 <button id="nightBtn" type="button">🌙 Ночная мульт-версия</button>
 <main>
+  <nav class="menu">
+    <a href="#cabinet">🤖 Шкаф</a><a href="#systems">🧰 Системы</a><a href="#tia">🎛️ TIA Portal</a><a href="#stack">🏭 Стек</a><a href="#work">🎨 Работа</a><a href="#path">🛤️ Путь</a><a href="#card">🪪 Карточка</a><a href="#security">🔐 Безопасность</a><a href="#backup">💾 Бэкап</a><a href="#templates">📋 Шаблоны</a><a href="#help">🆘 Помощь</a>
+  </nav>
   <div class="kicker">⭐ Convexintl · Электромонтаж ⭐</div>
   <div class="hero"><div class="mascot">🧑‍💻</div><div class="speech">Привет! Я мультяшный Developer. Программирую PLC, настраиваю CPU и IP — шкаф оживает! ⚡</div></div>
   <h1>Developer — PLC · CPU · IP</h1>
   <p class="lead">Монтажные шкафы содержат PLC, CPU и IP — их нужно программировать и настраивать. Эта страница — вход в Developer-колонку: что настраивается в шкафу, в каком порядке и где живут задачи программистов.</p>
 
-  <h2>Что настраивается в шкафу</h2>
+  <h2 id="cabinet">Что настраивается в шкафу</h2>
   <div class="grid">
     <section class="card">
       <h3>🤖 PLC</h3>
@@ -92,7 +112,7 @@
     </section>
   </div>
 
-  <h2>Системы колонки Developer</h2>
+  <h2 id="systems">Системы колонки Developer</h2>
   <div class="grid">
     <section class="card">
       <h3>🎫 Jira</h3>
@@ -116,7 +136,7 @@
     </section>
   </div>
 
-  <h2>Пример: проект TIA Portal</h2>
+  <h2 id="tia">Пример: проект TIA Portal</h2>
   <p class="lead">Образец структуры проекта шкафа: контроллер, панель оператора и сеть устройств. Конкретные адреса и параметры берутся из карточки проекта.</p>
   <div class="grid">
     <section class="card">
@@ -149,9 +169,27 @@
         <li>Проверка online после включения шкафа</li>
       </ul>
     </section>
+    <section class="card">
+      <h3>🧩 LOGO! — малые шкафы</h3>
+      <p>Siemens LOGO! и модули расширения, LOGO! Soft Comfort.</p>
+      <ul>
+        <li>Тип LOGO! и модулей — по схеме проекта</li>
+        <li>Программа, входы/выходы, дисплей и кнопки</li>
+        <li>Сеть и IP — по IP-плану проекта</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h3>⚙️ Устройства шкафа</h3>
+      <p>Частотные преобразователи, IO-Link устройства, реле безопасности.</p>
+      <ul>
+        <li>Параметры фиксируются до и после настройки</li>
+        <li>Адреса и имена устройств — по проекту</li>
+        <li>Проверка функций каждого устройства после включения</li>
+      </ul>
+    </section>
   </div>
 
-  <h2>Стек Siemens и Schneider Electric</h2>
+  <h2 id="stack">Стек Siemens и Schneider Electric</h2>
   <table>
     <tr><th></th><td><strong>Siemens</strong></td><td><strong>Schneider Electric</strong></td></tr>
     <tr><th>Среда разработки</th><td>TIA Portal, классический STEP 7</td><td>EcoStruxure Control Expert (Unity Pro), Machine Expert</td></tr>
@@ -162,7 +200,7 @@
     <tr><th>Симуляторы</th><td>PLCSIM</td><td>Встроенный симулятор Control Expert / Machine Expert</td></tr>
   </table>
 
-  <h2>Работа программиста PLC</h2>
+  <h2 id="work">Работа программиста PLC</h2>
   <div class="grid">
     <section class="card">
       <h3>🎨 Разработка и визуализация</h3>
@@ -190,17 +228,18 @@
     </section>
   </div>
 
-  <h2>Путь программной части шкафа</h2>
+  <h2 id="path">Путь программной части шкафа</h2>
   <ol class="steps">
     <li><strong>Ревизия схемы подтверждена.</strong> Актуальная ревизия берётся из карточки проекта, а не по дате файла.</li>
     <li><strong>Задача программисту.</strong> Jira или Linear: шкаф, PLC/CPU, функции, IP-план, срок.</li>
     <li><strong>Программа и параметры.</strong> Версия программы и параметры устройств фиксируются до загрузки.</li>
     <li><strong>Загрузка и настройка IP.</strong> Адреса — только по IP-плану проекта.</li>
-    <li><strong>Проверка функций.</strong> Включение, входы/выходы, аварийный стоп, HMI, связь по сети.</li>
+    <li><strong>Проверка функций.</strong> Включение, входы/выходы, HMI, связь по сети.</li>
+    <li><strong>Аварийный стоп и безопасность.</strong> E-Stop проверяется отдельно: категория безопасности по проекту, результат — в протокол.</li>
     <li><strong>Финальная версия.</strong> Программа, параметры и IP-план уходят в архив проекта вместе с протоколом проверки.</li>
   </ol>
 
-  <h2>Карточка Developer на каждый шкаф</h2>
+  <h2 id="card">Карточка Developer на каждый шкаф</h2>
   <table>
     <tr><th>Проект / шкаф</th><td>Номер проекта и обозначение шкафа</td></tr>
     <tr><th>Ревизия схемы</th><td>Подтверждённая ревизия, под которую настраивается шкаф</td></tr>
@@ -212,6 +251,77 @@
     <tr><th>Задача</th><td>Ссылка на Jira или Linear</td></tr>
   </table>
 
+  <h2 id="related">Связанные системы проекта</h2>
+  <div class="grid">
+    <section class="card"><h3>🗂️ Trello</h3><p>Рабочий проект: доска PM, сборка и проверка шкафа, сроки и замечания.</p></section>
+    <section class="card"><h3>💬 Slack</h3><p>Дизайнер проектов: схемы, ревизии, вопросы по проекту.</p></section>
+    <section class="card"><h3>🗄️ SharePoint</h3><p>Корпоративный архив: финальные версии схем, программ и протоколов.</p></section>
+    <section class="card"><h3>📓 Notion</h3><p>Внешняя база знаний команды.</p></section>
+    <section class="card"><h3>👥 Teams</h3><p>Внутренняя коммуникация и уведомления о готовности шкафа.</p></section>
+    <section class="card"><h3>🛒 Google Chat</h3><p>Заказ материалов и оборудования для шкафа.</p></section>
+  </div>
+
+  <h2 id="security">🔐 Безопасность и доступы</h2>
+  <div class="grid">
+    <section class="card"><h3>Пароли CPU и HMI</h3><ul><li>Пароли не публикуются и не пишутся в задачи открытым текстом</li><li>Хранение — только в хранилище паролей компании</li><li>Смена пароля фиксируется в карточке проекта без самого пароля</li></ul></section>
+    <section class="card"><h3>Защита проекта</h3><ul><li>Защита программы и know-how — по требованиям заказчика</li><li>Доступ к проекту только у участников проекта</li><li>Финальная версия — в архив, не в личные папки</li></ul></section>
+    <section class="card"><h3>Удалённый доступ</h3><ul><li>VPN и удалённый доступ — только согласованным способом</li><li>IP-план и адреса — в карточке проекта</li><li>После работ доступ закрывается или фиксируется срок</li></ul></section>
+  </div>
+
+  <h2 id="backup">💾 Бэкап и версии</h2>
+  <ol class="steps">
+    <li><strong>Перед загрузкой:</strong> архив текущей программы и параметров устройств.</li>
+    <li><strong>После загрузки:</strong> новая версия программы, дата, кто загружал, ревизия схемы.</li>
+    <li><strong>Параметры:</strong> экспорт настроек частотных преобразователей, HMI и реле безопасности.</li>
+    <li><strong>Прошивки:</strong> версии CPU, модулей и панели фиксируются в карточке Developer.</li>
+    <li><strong>Откат:</strong> предыдущая рабочая версия хранится до успешной проверки функций.</li>
+    <li><strong>Финал:</strong> программа, параметры, IP-план и протокол — в архив проекта.</li>
+  </ol>
+
+  <h2 id="templates">📋 Шаблоны — копируй и заполняй</h2>
+  <h3>Задача программисту (Jira / Linear)</h3>
+  <pre class="tpl" id="tpl-task">Проект / шкаф:
+Ревизия схемы:
+PLC / CPU / модули:
+Функции шкафа:
+HMI: экраны, алармы
+Устройства: FU, IO-Link, реле безопасности
+IP-план: приложен / нужен
+Срок:
+Критерий готовности: функции проверены, E-Stop проверен, бэкап в архиве</pre>
+  <button class="copyBtn" data-copy="tpl-task" type="button">📋 Копировать шаблон задачи</button>
+  <h3>IP-план шкафа</h3>
+  <pre class="tpl" id="tpl-ip">Проект / шкаф:
+Сеть: подсеть и маска по проекту
+Устройство | Роль | IP | Имя PROFINET | Проверено
+PLC       |      |    |               |
+HMI       |      |    |               |
+FU / IO-Link / другое | | | |</pre>
+  <button class="copyBtn" data-copy="tpl-ip" type="button">📋 Копировать IP-план</button>
+  <h3>Протокол проверки функций</h3>
+  <pre class="tpl" id="tpl-check">Проект / шкаф:            Дата:
+Ревизия схемы:            Программа / версия:
+[ ] Включение, CPU в RUN
+[ ] Входы / выходы по схеме
+[ ] HMI: экраны, кнопки, алармы
+[ ] Сеть: все устройства online
+[ ] Частотные преобразователи: параметры и пуск
+[ ] Аварийный стоп: категория и результат
+[ ] Бэкап программы и параметров в архиве
+Замечания:
+Проверил:</pre>
+  <button class="copyBtn" data-copy="tpl-check" type="button">📋 Копировать протокол</button>
+
+  <h2 id="help">🆘 Если шкаф не оживает</h2>
+  <ol class="steps">
+    <li><strong>CPU в STOP:</strong> диагностика в TIA Portal / Soft Comfort, буфер ошибок, состав модулей совпадает с проектом?</li>
+    <li><strong>Нет связи PROFINET:</strong> кабель и порты, имя устройства, IP по плану, устройство online в Network view?</li>
+    <li><strong>HMI не видит PLC:</strong> соединение HMI↔PLC, адреса в проекте панели, время и прошивка панели.</li>
+    <li><strong>IP-конфликт:</strong> два устройства с одним адресом — сверка с IP-планом, проверка сети сканером.</li>
+    <li><strong>FU не запускается:</strong> параметры, разрешение пуска, сигналы управления и обратная связь по схеме.</li>
+    <li><strong>Не помогло:</strong> задача в Jira/Linear с диагностикой, фото ошибок и версией программы — не гадать на месте.</li>
+  </ol>
+
   <p class="note">Реальные IP-адреса, пароли и программы клиентов на этой публичной странице не публикуются. Они живут в карточке проекта и архиве; здесь — только структура работы и ссылки на системы.</p>
 
   <footer>
@@ -219,7 +329,7 @@
     Jira: <a href="https://convexintl.atlassian.net/jira/">convexintl.atlassian.net/jira/</a> ·
     Linear: <a href="https://linear.app/convexintl/">linear.app/convexintl/</a> ·
     GitBook: <a href="https://convexintl.gitbook.io/halle-s.15/">convexintl.gitbook.io/halle-s.15/</a>
-  </footer>
+  <br>Обновлено: 24.12.2026 · Версия страницы: мульт-Developer, пакет 1</footer>
 </main>
 <script>
 (function(){
@@ -246,6 +356,16 @@
     try{localStorage.setItem('cartoon-night',night?'1':'0');}catch(e){}}
   try{apply(localStorage.getItem('cartoon-night')==='1');}catch(e){}
   btn.addEventListener('click',function(){apply(!document.body.classList.contains('night'));});
+
+  var topBtn=document.getElementById('topBtn');
+  window.addEventListener('scroll',function(){topBtn.style.display=window.scrollY>600?'block':'none';});
+  topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  document.querySelectorAll('.copyBtn').forEach(function(b){b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-copy')).textContent;
+    function done(){var old=b.textContent;b.textContent='✅ Скопировано!';setTimeout(function(){b.textContent=old;},1600);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done);}
+    else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}
+  });});
 })();
 </script>
 </body>
