@@ -6,44 +6,51 @@
 <title>Developer — PLC · CPU · IP | Convexintl</title>
 <meta name="description" content="Developer-колонка электромонтажа Convexintl: программирование и настройка PLC, CPU и IP в монтажных шкафах. Jira, Linear, GitHub Pages.">
 <style>
-  :root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--text:#16181d;--muted:#5b6270;--line:#dfe3ea;--accent:#0b5fff;--accent-text:#fff}
-  @media (prefers-color-scheme:dark){:root{--bg:#101216;--card:#171a20;--text:#f2f4f8;--muted:#a7aeba;--line:#2a2f3a;--accent:#5b8cff}}
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
-  main{max-width:960px;margin:0 auto;padding:40px 20px 56px}
-  .kicker{color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
-  h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:.35rem 0 .6rem}
-  h2{margin:2.2rem 0 .8rem;font-size:1.35rem}
-  p.lead{font-size:1.15rem;color:var(--muted);max-width:44rem;margin:0}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:1rem}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-  .card h3{margin:.1rem 0 .5rem;font-size:1.15rem}
-  .card p,.card li{color:var(--muted)}
+  body{margin:0;font-family:"Comic Sans MS","Chalkboard SE",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d1b4b;line-height:1.55;background:linear-gradient(180deg,#7dd3fc 0,#a5f3fc 22%,#fef9c3 55%,#fde68a 78%,#fbcfe8 100%);min-height:100vh}
+  body::before{content:"⚡ 🔌 💡 🛠️ ⚙️ 🔋 ⚡ 🔌 💡 🛠️ ⚙️ 🔋 ⚡ 🔌 💡 🛠️ ⚙️ 🔋";position:fixed;inset:auto 0 -6px 0;font-size:26px;letter-spacing:14px;text-align:center;opacity:.55;pointer-events:none;white-space:nowrap;overflow:hidden}
+  main{max-width:980px;margin:0 auto;padding:44px 20px 80px}
+  .kicker{display:inline-block;background:#ff2e88;color:#fff;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem;padding:.35rem 1rem;border:3px solid #1d1b4b;border-radius:999px;box-shadow:4px 4px 0 #1d1b4b;transform:rotate(-2deg)}
+  h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.05;margin:1rem 0 .8rem;color:#fff;-webkit-text-stroke:2px #1d1b4b;text-shadow:4px 4px 0 #ff2e88,8px 8px 0 #1d1b4b}
+  h2{display:inline-block;margin:2.6rem 0 1rem;font-size:1.5rem;background:#ffd60a;border:3px solid #1d1b4b;border-radius:14px;padding:.3rem 1rem;box-shadow:5px 5px 0 #1d1b4b;transform:rotate(-1deg)}
+  h2:nth-of-type(even){background:#4ade80;transform:rotate(1deg)}
+  p.lead{font-size:1.15rem;background:#fff;border:3px solid #1d1b4b;border-radius:20px;padding:16px 20px;box-shadow:6px 6px 0 #1d1b4b;max-width:46rem;position:relative}
+  .hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .mascot{font-size:96px;line-height:1;animation:bounce 1.6s ease-in-out infinite;filter:drop-shadow(5px 5px 0 rgba(29,27,75,.35))}
+  .speech{background:#fff;border:3px solid #1d1b4b;border-radius:22px;padding:12px 18px;font-weight:700;box-shadow:5px 5px 0 #1d1b4b;transform:rotate(2deg);max-width:320px}
+  @keyframes bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:1rem}
+  .card{background:#fff;border:3px solid #1d1b4b;border-radius:22px;padding:18px;box-shadow:7px 7px 0 #1d1b4b;transition:transform .15s}
+  .card:hover{transform:translate(-2px,-4px) rotate(-1deg)}
+  .card:nth-child(4n+1){background:#ffe4f1}.card:nth-child(4n+2){background:#dbeafe}.card:nth-child(4n+3){background:#dcfce7}.card:nth-child(4n+4){background:#fef3c7}
+  .card h3{margin:.1rem 0 .5rem;font-size:1.25rem}
   .card ul{margin:.4rem 0 0;padding-left:1.15rem}
-  .btn{display:inline-block;margin-top:.8rem;padding:.55rem 1rem;border-radius:999px;background:var(--accent);color:var(--accent-text);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
-  ol.steps{padding-left:1.3rem;color:var(--muted)}
-  ol.steps li{margin:.35rem 0}
-  ol.steps strong{color:var(--text)}
-  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{width:38%}
-  td{color:var(--muted)}
+  .btn{display:inline-block;margin-top:.9rem;padding:.6rem 1.2rem;border-radius:999px;background:#ff2e88;color:#fff;text-decoration:none;font-weight:900;border:3px solid #1d1b4b;box-shadow:4px 4px 0 #1d1b4b;overflow-wrap:anywhere}
+  .btn:hover{background:#7c3aed;transform:translate(-1px,-2px)}
+  ol.steps{padding:18px 18px 18px 2.6rem;background:#fff;border:3px solid #1d1b4b;border-radius:22px;box-shadow:7px 7px 0 #1d1b4b}
+  ol.steps li{margin:.45rem 0}
+  table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:3px solid #1d1b4b;border-radius:20px;overflow:hidden;box-shadow:7px 7px 0 #1d1b4b}
+  th,td{text-align:left;padding:11px 14px;border-bottom:2px dashed #c7c9e8;vertical-align:top}
+  th{width:34%;background:#ede9fe}
+  tr:nth-child(even) td{background:#fff7ed}
   tr:last-child th,tr:last-child td{border-bottom:0}
-  .note{border-left:4px solid var(--accent);padding:.6rem 1rem;background:var(--card);border-radius:0 12px 12px 0;color:var(--muted);margin-top:1.4rem}
-  footer{margin-top:3rem;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line);padding-top:1rem;overflow-wrap:anywhere}
-  a{color:var(--accent)}
+  .note{border:3px dashed #ff2e88;padding:14px 18px;background:#fff;border-radius:20px;margin-top:1.6rem;font-weight:700;box-shadow:5px 5px 0 #ff2e88}
+  footer{margin-top:3rem;font-size:.95rem;background:#1d1b4b;color:#fff;border-radius:20px;padding:16px 20px;overflow-wrap:anywhere;box-shadow:7px 7px 0 rgba(29,27,75,.35)}
+  footer a{color:#ffd60a;font-weight:700}
+  a{color:#7c3aed}
 </style>
 </head>
 <body>
 <main>
-  <div class="kicker">Convexintl · Электромонтаж</div>
+  <div class="kicker">⭐ Convexintl · Электромонтаж ⭐</div>
+  <div class="hero"><div class="mascot">🧑‍💻</div><div class="speech">Привет! Я мультяшный Developer. Программирую PLC, настраиваю CPU и IP — шкаф оживает! ⚡</div></div>
   <h1>Developer — PLC · CPU · IP</h1>
   <p class="lead">Монтажные шкафы содержат PLC, CPU и IP — их нужно программировать и настраивать. Эта страница — вход в Developer-колонку: что настраивается в шкафу, в каком порядке и где живут задачи программистов.</p>
 
   <h2>Что настраивается в шкафу</h2>
   <div class="grid">
     <section class="card">
-      <h3>PLC</h3>
+      <h3>🤖 PLC</h3>
       <p>Программа управления шкафом.</p>
       <ul>
         <li>Тип контроллера и модулей — по схеме проекта</li>
@@ -52,7 +59,7 @@
       </ul>
     </section>
     <section class="card">
-      <h3>CPU</h3>
+      <h3>🧠 CPU</h3>
       <p>Процессорный модуль и его конфигурация.</p>
       <ul>
         <li>Тип CPU и прошивка</li>
@@ -61,7 +68,7 @@
       </ul>
     </section>
     <section class="card">
-      <h3>IP</h3>
+      <h3>🌐 IP</h3>
       <p>Сеть шкафа и адреса устройств.</p>
       <ul>
         <li>IP-план проекта: какие устройства в сети</li>
@@ -74,22 +81,22 @@
   <h2>Системы колонки Developer</h2>
   <div class="grid">
     <section class="card">
-      <h3>Jira</h3>
+      <h3>🎫 Jira</h3>
       <p>Задачи программистов: программы PLC, настройка CPU и IP, замечания по функциям шкафа.</p>
       <a class="btn" href="https://convexintl.atlassian.net/jira/">Открыть Jira</a>
     </section>
     <section class="card">
-      <h3>Linear</h3>
+      <h3>📐 Linear</h3>
       <p>Workspace convexintl, команды De и Ua: задачи и проекты разработки.</p>
       <a class="btn" href="https://linear.app/convexintl/">Открыть Linear</a>
     </section>
     <section class="card">
-      <h3>GitHub Pages</h3>
+      <h3>🐙 GitHub Pages</h3>
       <p>Эта страница Developer. Репозиторий сайта — convexintl/convexintl.github.io.</p>
       <a class="btn" href="https://github.com/convexintl/convexintl.github.io">Репозиторий на GitHub</a>
     </section>
     <section class="card">
-      <h3>GitBook</h3>
+      <h3>📚 GitBook</h3>
       <p>Внешние инструкции: настройка PLC/ПЛК Siemens и Schneider Electric, HMI, сети PROFINET и Modbus, проверка шкафа.</p>
       <a class="btn" href="https://convexintl.gitbook.io/halle-s.15/">Открыть GitBook</a>
     </section>
@@ -99,7 +106,7 @@
   <p class="lead">Образец структуры проекта шкафа: контроллер, панель оператора и сеть устройств. Конкретные адреса и параметры берутся из карточки проекта.</p>
   <div class="grid">
     <section class="card">
-      <h3>PLC_1 — CPU 1214C DC/DC/DC</h3>
+      <h3>🎛️ PLC_1 — CPU 1214C DC/DC/DC</h3>
       <p>Siemens SIMATIC S7-1200 в TIA Portal.</p>
       <ul>
         <li>Program blocks: Main [OB1] и блоки программы</li>
@@ -109,7 +116,7 @@
       </ul>
     </section>
     <section class="card">
-      <h3>HMI_1 — KTP700 Basic PN</h3>
+      <h3>🖥️ HMI_1 — KTP700 Basic PN</h3>
       <p>Панель оператора Siemens Basic Panel, WinCC.</p>
       <ul>
         <li>Screens: мнемосхемы и экраны управления</li>
@@ -119,7 +126,7 @@
       </ul>
     </section>
     <section class="card">
-      <h3>Сеть — PROFINET</h3>
+      <h3>🕸️ Сеть — PROFINET</h3>
       <p>Устройства шкафа в одной промышленной сети.</p>
       <ul>
         <li>PLC, HMI и IO-Link Master в Network view</li>
@@ -144,7 +151,7 @@
   <h2>Работа программиста PLC</h2>
   <div class="grid">
     <section class="card">
-      <h3>Разработка и визуализация</h3>
+      <h3>🎨 Разработка и визуализация</h3>
       <ul>
         <li>Логика управления: насосы, клапаны, конвейеры, ПИД-регулирование</li>
         <li>Мнемосхемы HMI/SCADA, алармы, архивирование</li>
@@ -152,7 +159,7 @@
       </ul>
     </section>
     <section class="card">
-      <h3>Пусконаладка</h3>
+      <h3>🚀 Пусконаладка</h3>
       <ul>
         <li>Проверка сигналов и «прозвонка» цепей</li>
         <li>Отладка программы на реальном оборудовании</li>
@@ -160,7 +167,7 @@
       </ul>
     </section>
     <section class="card">
-      <h3>База специалиста</h3>
+      <h3>🎓 База специалиста</h3>
       <ul>
         <li>Чтение электрических схем, сигналы 24V DC, 4–20 мА, 0–10 В</li>
         <li>IP-адресация, маски подсети, VLAN, диагностика сети</li>
