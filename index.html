@@ -88,6 +88,85 @@
       <p>Эта страница Developer. Репозиторий сайта — convexintl/convexintl.github.io.</p>
       <a class="btn" href="https://github.com/convexintl/convexintl.github.io">Репозиторий на GitHub</a>
     </section>
+    <section class="card">
+      <h3>GitBook</h3>
+      <p>Внешние инструкции: настройка PLC/ПЛК Siemens и Schneider Electric, HMI, сети PROFINET и Modbus, проверка шкафа.</p>
+      <a class="btn" href="https://convexintl.gitbook.io/halle-s.15/">Открыть GitBook</a>
+    </section>
+  </div>
+
+  <h2>Пример: проект TIA Portal</h2>
+  <p class="lead">Образец структуры проекта шкафа: контроллер, панель оператора и сеть устройств. Конкретные адреса и параметры берутся из карточки проекта.</p>
+  <div class="grid">
+    <section class="card">
+      <h3>PLC_1 — CPU 1214C DC/DC/DC</h3>
+      <p>Siemens SIMATIC S7-1200 в TIA Portal.</p>
+      <ul>
+        <li>Program blocks: Main [OB1] и блоки программы</li>
+        <li>Data blocks и PLC tags</li>
+        <li>Watch and force tables для отладки</li>
+        <li>Online access: загрузка, диагностика, состояние CPU</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h3>HMI_1 — KTP700 Basic PN</h3>
+      <p>Панель оператора Siemens Basic Panel, WinCC.</p>
+      <ul>
+        <li>Screens: мнемосхемы и экраны управления</li>
+        <li>Connections: связь HMI с PLC</li>
+        <li>HMI tags и HMI alarms</li>
+        <li>Проверка экранов, алармов и кнопок после загрузки</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h3>Сеть — PROFINET</h3>
+      <p>Устройства шкафа в одной промышленной сети.</p>
+      <ul>
+        <li>PLC, HMI и IO-Link Master в Network view</li>
+        <li>IP-план проекта: адрес каждого устройства фиксируется в карточке шкафа</li>
+        <li>Имена устройств PROFINET и диагностика связи</li>
+        <li>Проверка online после включения шкафа</li>
+      </ul>
+    </section>
+  </div>
+
+  <h2>Стек Siemens и Schneider Electric</h2>
+  <table>
+    <tr><th></th><td><strong>Siemens</strong></td><td><strong>Schneider Electric</strong></td></tr>
+    <tr><th>Среда разработки</th><td>TIA Portal, классический STEP 7</td><td>EcoStruxure Control Expert (Unity Pro), Machine Expert</td></tr>
+    <tr><th>Линейки PLC</th><td>SIMATIC S7-1200, S7-1500, ET 200SP; LOGO! для малых шкафов</td><td>Modicon M221/M241/M251, M340, M580; Zelio для логических реле</td></tr>
+    <tr><th>HMI и SCADA</th><td>WinCC Basic, Comfort, Unified, Professional</td><td>Vijeo Designer, Operator Terminal Expert, AVEVA / Citect SCADA</td></tr>
+    <tr><th>Сети</th><td>PROFINET, PROFIBUS, Modbus TCP/RTU, OPC UA</td><td>Modbus TCP/RTU, EtherNet/IP, CANopen, OPC UA</td></tr>
+    <tr><th>Языки МЭК 61131-3</th><td>LAD, FBD, SCL, GRAPH, STL</td><td>LD, FBD, ST, SFC, IL</td></tr>
+    <tr><th>Симуляторы</th><td>PLCSIM</td><td>Встроенный симулятор Control Expert / Machine Expert</td></tr>
+  </table>
+
+  <h2>Работа программиста PLC</h2>
+  <div class="grid">
+    <section class="card">
+      <h3>Разработка и визуализация</h3>
+      <ul>
+        <li>Логика управления: насосы, клапаны, конвейеры, ПИД-регулирование</li>
+        <li>Мнемосхемы HMI/SCADA, алармы, архивирование</li>
+        <li>Обмен с частотными преобразователями, датчиками, сервоприводами</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h3>Пусконаладка</h3>
+      <ul>
+        <li>Проверка сигналов и «прозвонка» цепей</li>
+        <li>Отладка программы на реальном оборудовании</li>
+        <li>Ввод системы в эксплуатацию, FAT/SAT</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h3>База специалиста</h3>
+      <ul>
+        <li>Чтение электрических схем, сигналы 24V DC, 4–20 мА, 0–10 В</li>
+        <li>IP-адресация, маски подсети, VLAN, диагностика сети</li>
+        <li>Инструкции оператору и отчёты об испытаниях</li>
+      </ul>
+    </section>
   </div>
 
   <h2>Путь программной части шкафа</h2>
@@ -117,7 +196,8 @@
   <footer>
     Convexintl · Developer: <a href="https://convexintl.github.io/">convexintl.github.io</a> ·
     Jira: <a href="https://convexintl.atlassian.net/jira/">convexintl.atlassian.net/jira/</a> ·
-    Linear: <a href="https://linear.app/convexintl/">linear.app/convexintl/</a>
+    Linear: <a href="https://linear.app/convexintl/">linear.app/convexintl/</a> ·
+    GitBook: <a href="https://convexintl.gitbook.io/halle-s.15/">convexintl.gitbook.io/halle-s.15/</a>
   </footer>
 </main>
 </body>
