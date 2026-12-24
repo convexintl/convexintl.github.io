@@ -76,10 +76,16 @@
   .searchbar button{font:inherit;font-weight:900;background:#38bdf8;color:#1d1b4b;border:3px solid #1d1b4b;border-radius:999px;padding:.55rem 1.1rem;box-shadow:4px 4px 0 #1d1b4b;cursor:pointer}
   mark{background:#ffd60a;border-radius:4px;padding:0 2px}
   @media print{nav.menu,#nightBtn,#topBtn,.bolt,.searchbar,.langbar,.copyBtn,body::before{display:none!important}body{background:#fff}main{padding:10px}.card,table,ol.steps,p.lead,.speech{box-shadow:none}}
+
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid #ff2e88;outline-offset:2px}
+  @media (max-width:640px){nav.menu{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;border-radius:22px;padding:8px}nav.menu a{white-space:nowrap}#nightBtn{top:auto;bottom:112px;right:12px;font-size:.85rem}.mascot{font-size:64px}}
+  .updated{display:inline-block;background:#4ade80;border:3px solid #1d1b4b;border-radius:999px;padding:.3rem 1rem;font-weight:900;box-shadow:4px 4px 0 #1d1b4b;margin:.6rem 0}
+  body.no-fx .bolt{display:none}
 </style>
 </head>
 <body>
 <button id="topBtn" type="button" title="Наверх">⬆️</button>
+<button id="fxBtn" type="button" title="Пауза эффектов" style="position:fixed;left:16px;bottom:44px;z-index:60;width:56px;height:56px;border-radius:50%;font-size:24px;background:#ffd60a;border:3px solid #1d1b4b;box-shadow:4px 4px 0 #1d1b4b;cursor:pointer">⏸️</button>
 <button id="nightBtn" type="button">🌙 Ночная мульт-версия</button>
 <main>
   <div class="langbar" role="group" aria-label="Language">
@@ -89,11 +95,12 @@
     <button type="button" data-lang="en">🇬🇧 EN</button>
   </div>
   <nav class="menu">
-    <a href="#cabinet">🤖 Шкаф</a><a href="#systems">🧰 Системы</a><a href="#tia">🎛️ TIA Portal</a><a href="#stack">🏭 Стек</a><a href="#work">🎨 Работа</a><a href="#path">🛤️ Путь</a><a href="#card">🪪 Карточка</a><a href="#security">🔐 Безопасность</a><a href="#backup">💾 Бэкап</a><a href="#templates">📋 Шаблоны</a><a href="#help">🆘 Помощь</a><a href="#resources">🌍 Ресурсы</a>
+    <a href="#cabinet">🤖 Шкаф</a><a href="#systems">🧰 Системы</a><a href="#tia">🎛️ TIA Portal</a><a href="#stack">🏭 Стек</a><a href="#work">🎨 Работа</a><a href="#path">🛤️ Путь</a><a href="#card">🪪 Карточка</a><a href="#security">🔐 Безопасность</a><a href="#backup">💾 Бэкап</a><a href="#templates">📋 Шаблоны</a><a href="#help">🆘 Помощь</a><a href="#resources">🌍 Ресурсы</a><a href="#contact">📞 Контакты</a>
   </nav>
   <div class="kicker" id="kicker">⭐ Convexintl · Электромонтаж ⭐</div>
   <div class="hero"><div class="mascot">🧑‍💻</div><div class="speech" id="speech">Привет! Я мультяшный Developer. Программирую PLC, настраиваю CPU и IP — шкаф оживает! ⚡</div></div>
   <h1 id="pageTitle">Developer — PLC · CPU · IP</h1>
+  <div class="updated">🆕 Обновлено 24.12.2026 · пакеты 1–3 · UA/RU/DE/EN</div>
   <p class="lead" id="lead">Монтажные шкафы содержат PLC, CPU и IP — их нужно программировать и настраивать. Эта страница — вход в Developer-колонку: что настраивается в шкафу, в каком порядке и где живут задачи программистов.</p>
 
   <div class="searchbar">
@@ -354,6 +361,18 @@ FU / IO-Link / другое | | | |</pre>
     <section class="card"><h3>🧑‍🏭 Интеграторы PLC</h3><p>Разработка и наладка ПО ПЛК: <a href="https://lprom.com.ua/razrabotka_po">Lprom</a>, <a href="https://chastotnik.ua/ru/u-uslugi-programmirovaniya-kontrollerov">Chastotnik</a>, <a href="https://www.novitech.com.ua/proekty/programmirovanie-i-naladka-plk">Novitech</a>.</p></section>
   </div>
 
+  <h2 id="contact">📞 Куда обращаться</h2>
+  <table>
+    <tr><th>Схема, ревизия, проект</th><td>Slack — дизайнер проектов</td></tr>
+    <tr><th>Программа PLC, CPU, IP шкафа</th><td>Jira — программисты PLC</td></tr>
+    <tr><th>AI-агенты local / cloud</th><td>Linear — workspace convexintl</td></tr>
+    <tr><th>Материалы и оборудование</th><td>Google Chat — заказ; EAC MPIMS — остатки</td></tr>
+    <tr><th>Сборка и проверка шкафа</th><td>Trello — доска PM, карточка шкафа</td></tr>
+    <tr><th>Финальные документы</th><td>SharePoint — корпоративный архив</td></tr>
+    <tr><th>Клиент</th><td>Telegram — коммуникация с клиентом</td></tr>
+    <tr><th>Автоматизация рутины</th><td>Zapier — Trello Shipped / Closed → Google Tasks + SharePoint + Teams</td></tr>
+  </table>
+
   <p class="note">Реальные IP-адреса, пароли и программы клиентов на этой публичной странице не публикуются. Они живут в карточке проекта и архиве; здесь — только структура работы и ссылки на системы.</p>
 
   <footer>
@@ -361,7 +380,7 @@ FU / IO-Link / другое | | | |</pre>
     Jira: <a href="https://convexintl.atlassian.net/jira/">convexintl.atlassian.net/jira/</a> ·
     Linear: <a href="https://linear.app/convexintl/">linear.app/convexintl/</a> ·
     GitBook: <a href="https://convexintl.gitbook.io/halle-s.15/">convexintl.gitbook.io/halle-s.15/</a>
-  <br>Обновлено: 24.12.2026 · Версия страницы: мульт-Developer, пакет 2</footer>
+  <br>Обновлено: 24.12.2026 · Версия страницы: мульт-Developer, пакет 3</footer>
 </main>
 <script>
 (function(){
@@ -431,6 +450,9 @@ FU / IO-Link / другое | | | |</pre>
   document.getElementById('pageSearch').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
   document.getElementById('searchClear').addEventListener('click',function(){document.getElementById('pageSearch').value='';clearMarks();});
   document.getElementById('printBtn').addEventListener('click',function(){window.print();});
+
+  var fxBtn=document.getElementById('fxBtn');
+  fxBtn.addEventListener('click',function(){var off=document.body.classList.toggle('no-fx');fxBtn.textContent=off?'▶️':'⏸️';});
 })();
 </script>
 </body>
