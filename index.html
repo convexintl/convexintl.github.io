@@ -247,7 +247,7 @@
     <section class="card"><h3>🔄 Перед обновлением ПО</h3><p>Сначала бэкап проекта и проверка совместимости с CPU/HMI, потом обновление. Что изменилось — в журнал проекта.</p></section>
   </div>
 
-  <h2 id="work">Работа программиста PLC</h2>
+  <h2 id="work">Программист АСУ ТП и пусконаладчик (ПНР)</h2>
   <div class="grid">
     <section class="card">
       <h3>🎨 Разработка и визуализация</h3>
@@ -274,6 +274,29 @@
       </ul>
     </section>
   </div>
+
+  <p>Инженер-программист АСУ ТП и инженер-пусконаладчик (ПНР) — смежные роли: они отвечают за «мозги» производства, логику оборудования и её запуск на объекте. На практике эти роли часто совмещаются в одном специалисте.</p>
+  <div class="grid">
+    <section class="card">
+      <h3>💻 Инженер-программист АСУ ТП</h3>
+      <ul>
+        <li>Основное место: офис (разработка и тестирование) + выезды на объект</li>
+        <li>Главная задача: код для PLC и экраны оператора HMI/SCADA</li>
+        <li>Фокус: алгоритмы, программирование, промышленные сети, виртуальная отладка (FAT)</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h3>🔧 Инженер-пусконаладчик (ПНР)</h3>
+      <ul>
+        <li>Основное место: промышленный объект — цеха и площадки</li>
+        <li>Главная задача: оживить «железо», проверить монтаж, настроить датчики и запустить систему</li>
+        <li>Фокус: чтение электросхем, приборы, поиск неисправностей на месте</li>
+      </ul>
+    </section>
+  </div>
+  <p><strong>Жизненный цикл:</strong> разработка (PLC · HMI/SCADA · сети) → FAT → холодная наладка → горячая наладка → SAT и сдача объекта.</p>
+  <p>Полный справочник — обязанности, языки IEC 61131-3, платформы, сети, КИПиА и этапы ПНР — ведётся в GitBook, на этой странице не дублируется.</p>
+  <p><a class="btn" href="https://convexintl.gitbook.io/halle-s.15/developer/plc-programmer-commissioning">🧑‍💻 Программист АСУ ТП и ПНР в GitBook</a></p>
 
   <h2 id="path">Путь программной части шкафа</h2>
   <ol class="steps">
@@ -407,6 +430,7 @@ FU / IO-Link / другое | | | |</pre>
 
   <h2 id="changelog">🗓️ Что нового</h2>
   <ol class="steps">
+    <li><strong>24.12.2026.</strong> Роли программиста АСУ ТП и пусконаладчика (ПНР): разница фокуса и жизненный цикл разработка → FAT → холодная/горячая наладка → SAT; полный справочник — в GitBook.</li>
     <li><strong>24.12.2026.</strong> Пакет 4 (по пунктам): глоссарий UA/RU/DE/EN, перевод меню и заголовков, все системы карты, софт программиста, правило firmware, FAT/SAT, журнал изменений.</li>
     <li><strong>24.12.2026.</strong> Confluence рядом с GitBook; Trello Developer — черновики, Jira — чистовой вариант и архив для клиентов.</li>
     <li><strong>24.12.2026.</strong> Пакет 3: «Куда обращаться», мобильное меню, пауза эффектов, README/robots/sitemap, синхронизация GitBook.</li>
@@ -469,7 +493,7 @@ FU / IO-Link / другое | | | |</pre>
   };
 
   var MENU_I18N={"cabinet": {"ua": "🤖 Шафа", "ru": "🤖 Шкаф", "de": "🤖 Schrank", "en": "🤖 Cabinet"}, "systems": {"ua": "🧰 Системи", "ru": "🧰 Системы", "de": "🧰 Systeme", "en": "🧰 Systems"}, "tia": {"ua": "🎛️ TIA Portal", "ru": "🎛️ TIA Portal", "de": "🎛️ TIA Portal", "en": "🎛️ TIA Portal"}, "stack": {"ua": "🏭 Стек", "ru": "🏭 Стек", "de": "🏭 Stack", "en": "🏭 Stack"}, "work": {"ua": "🎨 Робота", "ru": "🎨 Работа", "de": "🎨 Arbeit", "en": "🎨 Work"}, "path": {"ua": "🛤️ Шлях", "ru": "🛤️ Путь", "de": "🛤️ Weg", "en": "🛤️ Path"}, "card": {"ua": "🪪 Картка", "ru": "🪪 Карточка", "de": "🪪 Karte", "en": "🪪 Card"}, "security": {"ua": "🔐 Безпека", "ru": "🔐 Безопасность", "de": "🔐 Sicherheit", "en": "🔐 Security"}, "backup": {"ua": "💾 Бекап", "ru": "💾 Бэкап", "de": "💾 Backup", "en": "💾 Backup"}, "templates": {"ua": "📋 Шаблони", "ru": "📋 Шаблоны", "de": "📋 Vorlagen", "en": "📋 Templates"}, "help": {"ua": "🆘 Допомога", "ru": "🆘 Помощь", "de": "🆘 Hilfe", "en": "🆘 Help"}, "resources": {"ua": "🌍 Ресурси", "ru": "🌍 Ресурсы", "de": "🌍 Ressourcen", "en": "🌍 Resources"}, "contact": {"ua": "📞 Контакти", "ru": "📞 Контакты", "de": "📞 Kontakte", "en": "📞 Contacts"}, "glossary": {"ua": "📖 Глосарій", "ru": "📖 Глоссарий", "de": "📖 Glossar", "en": "📖 Glossary"}, "changelog": {"ua": "🗓️ Що нового", "ru": "🗓️ Что нового", "de": "🗓️ Neuigkeiten", "en": "🗓️ What's new"}};
-  var HEAD_I18N={"cabinet": {"ua": "Що налаштовується в шафі", "ru": "Что настраивается в шкафу", "de": "Was im Schaltschrank eingestellt wird", "en": "What is configured in the cabinet"}, "systems": {"ua": "Системи колонки Developer", "ru": "Системы колонки Developer", "de": "Systeme der Developer-Spalte", "en": "Developer column systems"}, "tia": {"ua": "Приклад: проєкт TIA Portal", "ru": "Пример: проект TIA Portal", "de": "Beispiel: TIA-Portal-Projekt", "en": "Example: TIA Portal project"}, "stack": {"ua": "Стек Siemens і Schneider Electric", "ru": "Стек Siemens и Schneider Electric", "de": "Siemens- und Schneider-Electric-Stack", "en": "Siemens and Schneider Electric stack"}, "work": {"ua": "Робота програміста ПЛК", "ru": "Работа программиста PLC", "de": "Arbeit des SPS-Programmierers", "en": "PLC programmer work"}, "path": {"ua": "Шлях програмної частини шафи", "ru": "Путь программной части шкафа", "de": "Weg des Softwareteils des Schranks", "en": "Cabinet software path"}, "card": {"ua": "Картка Developer на кожну шафу", "ru": "Карточка Developer на каждый шкаф", "de": "Developer-Karte für jeden Schrank", "en": "Developer card for every cabinet"}, "related": {"ua": "Пов'язані системи проєкту", "ru": "Связанные системы проекта", "de": "Verbundene Projektsysteme", "en": "Related project systems"}, "security": {"ua": "🔐 Безпека і доступи", "ru": "🔐 Безопасность и доступы", "de": "🔐 Sicherheit und Zugänge", "en": "🔐 Security and access"}, "backup": {"ua": "💾 Бекап і версії", "ru": "💾 Бэкап и версии", "de": "💾 Backup und Versionen", "en": "💾 Backup and versions"}, "templates": {"ua": "📋 Шаблони — копіюй і заповнюй", "ru": "📋 Шаблоны — копируй и заполняй", "de": "📋 Vorlagen — kopieren und ausfüllen", "en": "📋 Templates — copy and fill in"}, "help": {"ua": "🆘 Якщо шафа не оживає", "ru": "🆘 Если шкаф не оживает", "de": "🆘 Wenn der Schrank nicht startet", "en": "🆘 If the cabinet won't start"}, "resources": {"ua": "🌍 Ресурси", "ru": "🌍 Ресурсы", "de": "🌍 Ressourcen", "en": "🌍 Resources"}, "contact": {"ua": "📞 Куди звертатися", "ru": "📞 Куда обращаться", "de": "📞 An wen wenden", "en": "📞 Who to contact"}, "glossary": {"ua": "📖 Глосарій UA / RU / DE / EN", "ru": "📖 Глоссарий UA / RU / DE / EN", "de": "📖 Glossar UA / RU / DE / EN", "en": "📖 Glossary UA / RU / DE / EN"}, "changelog": {"ua": "🗓️ Що нового", "ru": "🗓️ Что нового", "de": "🗓️ Neuigkeiten", "en": "🗓️ What's new"}};
+  var HEAD_I18N={"cabinet": {"ua": "Що налаштовується в шафі", "ru": "Что настраивается в шкафу", "de": "Was im Schaltschrank eingestellt wird", "en": "What is configured in the cabinet"}, "systems": {"ua": "Системи колонки Developer", "ru": "Системы колонки Developer", "de": "Systeme der Developer-Spalte", "en": "Developer column systems"}, "tia": {"ua": "Приклад: проєкт TIA Portal", "ru": "Пример: проект TIA Portal", "de": "Beispiel: TIA-Portal-Projekt", "en": "Example: TIA Portal project"}, "stack": {"ua": "Стек Siemens і Schneider Electric", "ru": "Стек Siemens и Schneider Electric", "de": "Siemens- und Schneider-Electric-Stack", "en": "Siemens and Schneider Electric stack"}, "work": {"ua": "Програміст АСУ ТП і пусконалагоджувач (ПНР)", "ru": "Программист АСУ ТП и пусконаладчик (ПНР)", "de": "SPS-Programmierer und Inbetriebnehmer", "en": "PLC programmer and commissioning engineer"}, "path": {"ua": "Шлях програмної частини шафи", "ru": "Путь программной части шкафа", "de": "Weg des Softwareteils des Schranks", "en": "Cabinet software path"}, "card": {"ua": "Картка Developer на кожну шафу", "ru": "Карточка Developer на каждый шкаф", "de": "Developer-Karte für jeden Schrank", "en": "Developer card for every cabinet"}, "related": {"ua": "Пов'язані системи проєкту", "ru": "Связанные системы проекта", "de": "Verbundene Projektsysteme", "en": "Related project systems"}, "security": {"ua": "🔐 Безпека і доступи", "ru": "🔐 Безопасность и доступы", "de": "🔐 Sicherheit und Zugänge", "en": "🔐 Security and access"}, "backup": {"ua": "💾 Бекап і версії", "ru": "💾 Бэкап и версии", "de": "💾 Backup und Versionen", "en": "💾 Backup and versions"}, "templates": {"ua": "📋 Шаблони — копіюй і заповнюй", "ru": "📋 Шаблоны — копируй и заполняй", "de": "📋 Vorlagen — kopieren und ausfüllen", "en": "📋 Templates — copy and fill in"}, "help": {"ua": "🆘 Якщо шафа не оживає", "ru": "🆘 Если шкаф не оживает", "de": "🆘 Wenn der Schrank nicht startet", "en": "🆘 If the cabinet won't start"}, "resources": {"ua": "🌍 Ресурси", "ru": "🌍 Ресурсы", "de": "🌍 Ressourcen", "en": "🌍 Resources"}, "contact": {"ua": "📞 Куди звертатися", "ru": "📞 Куда обращаться", "de": "📞 An wen wenden", "en": "📞 Who to contact"}, "glossary": {"ua": "📖 Глосарій UA / RU / DE / EN", "ru": "📖 Глоссарий UA / RU / DE / EN", "de": "📖 Glossar UA / RU / DE / EN", "en": "📖 Glossary UA / RU / DE / EN"}, "changelog": {"ua": "🗓️ Що нового", "ru": "🗓️ Что нового", "de": "🗓️ Neuigkeiten", "en": "🗓️ What's new"}};
   function setLang(l){var d=I18N[l]||I18N.ru;
     document.getElementById('kicker').textContent=d.k;
     document.getElementById('pageTitle').textContent=d.t;
