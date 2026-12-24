@@ -38,9 +38,23 @@
   footer{margin-top:3rem;font-size:.95rem;background:#1d1b4b;color:#fff;border-radius:20px;padding:16px 20px;overflow-wrap:anywhere;box-shadow:7px 7px 0 rgba(29,27,75,.35)}
   footer a{color:#ffd60a;font-weight:700}
   a{color:#7c3aed}
+
+  .bolt{position:fixed;top:-70px;font-size:54px;pointer-events:none;z-index:5;animation:fall linear infinite;filter:drop-shadow(0 0 10px #ffd60a)}
+  @keyframes fall{0%{transform:translateY(-10vh) rotate(-14deg);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(115vh) rotate(16deg);opacity:0}}
+  .confetti{position:fixed;width:10px;height:14px;pointer-events:none;z-index:50;border:2px solid #1d1b4b;border-radius:3px}
+  #nightBtn{position:fixed;top:16px;right:16px;z-index:60;font:inherit;font-weight:900;background:#1d1b4b;color:#ffd60a;border:3px solid #ffd60a;border-radius:999px;padding:.55rem 1.1rem;box-shadow:4px 4px 0 rgba(29,27,75,.45);cursor:pointer}
+  body.night{background:linear-gradient(180deg,#0b0620 0,#1d1b4b 35%,#312e81 65%,#581c87 100%);color:#f5f3ff}
+  body.night p.lead,body.night .speech,body.night ol.steps,body.night .note{background:#241f5e;color:#f5f3ff;border-color:#ffd60a;box-shadow:6px 6px 0 #ffd60a}
+  body.night .card{border-color:#ffd60a;box-shadow:7px 7px 0 #ffd60a;color:#1d1b4b}
+  body.night h1{text-shadow:4px 4px 0 #7c3aed,8px 8px 0 #ffd60a}
+  body.night table{border-color:#ffd60a;box-shadow:7px 7px 0 #ffd60a;color:#1d1b4b}
+  body.night footer{background:#ffd60a;color:#1d1b4b}
+  body.night footer a{color:#7c3aed}
+  @media (prefers-reduced-motion:reduce){.bolt,.mascot{animation:none}}
 </style>
 </head>
 <body>
+<button id="nightBtn" type="button">🌙 Ночная мульт-версия</button>
 <main>
   <div class="kicker">⭐ Convexintl · Электромонтаж ⭐</div>
   <div class="hero"><div class="mascot">🧑‍💻</div><div class="speech">Привет! Я мультяшный Developer. Программирую PLC, настраиваю CPU и IP — шкаф оживает! ⚡</div></div>
@@ -207,5 +221,32 @@
     GitBook: <a href="https://convexintl.gitbook.io/halle-s.15/">convexintl.gitbook.io/halle-s.15/</a>
   </footer>
 </main>
+<script>
+(function(){
+  var bolts=['⚡','⚡','💥','⚡','✨'];
+  for(var i=0;i<14;i++){var b=document.createElement('div');b.className='bolt';b.textContent=bolts[i%bolts.length];
+    b.style.left=(Math.random()*96)+'vw';b.style.animationDuration=(3.5+Math.random()*4)+'s';
+    b.style.animationDelay=(-Math.random()*7)+'s';b.style.fontSize=(34+Math.random()*44)+'px';document.body.appendChild(b);}
+  var colors=['#ff2e88','#ffd60a','#4ade80','#38bdf8','#a78bfa','#fb923c'];
+  var last=0;
+  function confetti(x,y,n){for(var i=0;i<n;i++){var c=document.createElement('div');c.className='confetti';
+    c.style.left=x+'px';c.style.top=y+'px';c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    document.body.appendChild(c);
+    var dx=(Math.random()-.5)*340,dy=120+Math.random()*260,rot=(Math.random()-.5)*720;
+    c.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},
+               {transform:'translate('+dx+'px,'+dy+'px) rotate('+rot+'deg)',opacity:0}],
+              {duration:900+Math.random()*700,easing:'cubic-bezier(.17,.67,.35,1)'}).onfinish=(function(el){return function(){el.remove();};})(c);}}
+  document.querySelectorAll('.card,.btn,h2,.mascot').forEach(function(el){
+    el.addEventListener('mouseenter',function(e){var now=Date.now();if(now-last<450)return;last=now;confetti(e.clientX,e.clientY,16);});
+  });
+  document.addEventListener('click',function(e){confetti(e.clientX,e.clientY,36);});
+  var btn=document.getElementById('nightBtn');
+  function apply(night){document.body.classList.toggle('night',night);
+    btn.textContent=night?'☀️ Дневная мульт-версия':'🌙 Ночная мульт-версия';
+    try{localStorage.setItem('cartoon-night',night?'1':'0');}catch(e){}}
+  try{apply(localStorage.getItem('cartoon-night')==='1');}catch(e){}
+  btn.addEventListener('click',function(){apply(!document.body.classList.contains('night'));});
+})();
+</script>
 </body>
 </html>
