@@ -95,7 +95,7 @@
     <button type="button" data-lang="en">🇬🇧 EN</button>
   </div>
   <nav class="menu">
-    <a href="#cabinet">🤖 Шкаф</a><a href="#systems">🧰 Системы</a><a href="#tia">🎛️ TIA Portal</a><a href="#stack">🏭 Стек</a><a href="#work">🎨 Работа</a><a href="#path">🛤️ Путь</a><a href="#card">🪪 Карточка</a><a href="#security">🔐 Безопасность</a><a href="#backup">💾 Бэкап</a><a href="#templates">📋 Шаблоны</a><a href="#help">🆘 Помощь</a><a href="#resources">🌍 Ресурсы</a><a href="#contact">📞 Контакты</a>
+    <a href="#cabinet">🤖 Шкаф</a><a href="#systems">🧰 Системы</a><a href="#tia">🎛️ TIA Portal</a><a href="#stack">🏭 Стек</a><a href="#work">🎨 Работа</a><a href="#path">🛤️ Путь</a><a href="#card">🪪 Карточка</a><a href="#security">🔐 Безопасность</a><a href="#backup">💾 Бэкап</a><a href="#templates">📋 Шаблоны</a><a href="#help">🆘 Помощь</a><a href="#resources">🌍 Ресурсы</a><a href="#contact">📞 Контакты</a><a href="#glossary">📖 Глоссарий</a>
   </nav>
   <div class="kicker" id="kicker">⭐ Convexintl · Электромонтаж ⭐</div>
   <div class="hero"><div class="mascot">🧑‍💻</div><div class="speech" id="speech">Привет! Я мультяшный Developer. Программирую PLC, настраиваю CPU и IP — шкаф оживает! ⚡</div></div>
@@ -377,6 +377,25 @@ FU / IO-Link / другое | | | |</pre>
     <tr><th>Клиент</th><td>Telegram — коммуникация с клиентом</td></tr>
     <tr><th>Знания и решения команды</th><td>Confluence — внутренняя вики, ADR, протоколы; GitBook — внешние инструкции</td></tr>
     <tr><th>Автоматизация рутины</th><td>Zapier — Trello Shipped / Closed → Google Tasks + SharePoint + Teams</td></tr>
+  </table>
+
+  <h2 id="glossary">📖 Глоссарий UA / RU / DE / EN</h2>
+  <table>
+    <tr><th>Термин</th><th>🇺🇦 UA</th><th>RU</th><th>🇩🇪 DE</th><th>🇬🇧 EN</th><th>Что значит</th></tr>
+    <tr><th>PLC / SPS</th><td>програмований логічний контролер</td><td>программируемый логический контроллер</td><td>Speicherprogrammierbare Steuerung (SPS)</td><td>Programmable Logic Controller</td><td>Мозг шкафа: выполняет программу управления</td></tr>
+    <tr><th>CPU</th><td>центральний процесор</td><td>центральный процессор</td><td>Zentraleinheit / CPU</td><td>Central Processing Unit</td><td>Процессор контроллера, тип и прошивка — в карточку Developer</td></tr>
+    <tr><th>HMI</th><td>панель оператора</td><td>панель оператора</td><td>Bedienpanel / HMI</td><td>Human-Machine Interface</td><td>Экран шкафа: кнопки, состояния, алармы</td></tr>
+    <tr><th>PROFINET</th><td>промислова мережа Siemens</td><td>промышленная сеть Siemens</td><td>PROFINET</td><td>PROFINET</td><td>Сеть устройств шкафа: имя устройства + IP по плану</td></tr>
+    <tr><th>IO-Link</th><td>інтерфейс датчиків</td><td>интерфейс датчиков</td><td>IO-Link</td><td>IO-Link</td><td>Подключение датчиков/устройств через IO-Link Master</td></tr>
+    <tr><th>Modbus</th><td>протокол обміну</td><td>протокол обмена</td><td>Modbus</td><td>Modbus</td><td>Обмен с приводами и устройствами, часто Schneider</td></tr>
+    <tr><th>FU / VFD</th><td>частотний перетворювач</td><td>частотный преобразователь</td><td>Frequenzumrichter (FU)</td><td>Variable Frequency Drive</td><td>Управление скоростью двигателя, параметры фиксируются</td></tr>
+    <tr><th>E-Stop</th><td>аварійний стоп</td><td>аварийный стоп</td><td>Not-Halt</td><td>Emergency Stop</td><td>Аварийная остановка, категория безопасности по проекту</td></tr>
+    <tr><th>ADR</th><td>запис архітектурного рішення</td><td>запись архитектурного решения</td><td>Architecture Decision Record</td><td>Architecture Decision Record</td><td>Почему выбрали такое решение; живёт в Confluence</td></tr>
+    <tr><th>FAT</th><td>заводське приймання</td><td>заводская приёмка</td><td>Werksabnahme (FAT)</td><td>Factory Acceptance Test</td><td>Проверка шкафа у нас перед отгрузкой</td></tr>
+    <tr><th>SAT</th><td>приймання на об'єкті</td><td>приёмка на объекте</td><td>Abnahme vor Ort (SAT)</td><td>Site Acceptance Test</td><td>Проверка у клиента после монтажа</td></tr>
+    <tr><th>BOM</th><td>специфікація компонентів</td><td>спецификация компонентов</td><td>Stückliste</td><td>Bill of Materials</td><td>Список компонентов шкафа по артикулам</td></tr>
+    <tr><th>IP-план</th><td>план IP-адрес</td><td>план IP-адресов</td><td>IP-Plan</td><td>IP Plan</td><td>Адреса устройств шкафа; реальные IP — только в карточке проекта</td></tr>
+    <tr><th>MCP</th><td>протокол інтеграції AI</td><td>протокол интеграции AI</td><td>Model Context Protocol</td><td>Model Context Protocol</td><td>Прямой доступ Muse к Jira/Confluence/Trello без браузера</td></tr>
   </table>
 
   <p class="note">Реальные IP-адреса, пароли и программы клиентов на этой публичной странице не публикуются. Они живут в карточке проекта и архиве; здесь — только структура работы и ссылки на системы.</p>
