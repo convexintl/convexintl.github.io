@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="CONVEX International, Halle S.15">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2F353B"/>
+      <stop offset="0.55" stop-color="#23282D"/>
+      <stop offset="1" stop-color="#171B1F"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D99A00"/>
+      <stop offset="0.5" stop-color="#F5B301"/>
+      <stop offset="1" stop-color="#FFD34D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.25" r="0.55">
+      <stop offset="0" stop-color="#F5B301" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#F5B301" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect width="1200" height="300" fill="url(#glow)"/>
+  <g stroke="#F5B301" stroke-opacity="0.14" stroke-width="1">
+    <path d="M0 240 H1200 M0 262 H1200 M0 284 H1200"/>
+    <path d="M880 0 V300 M940 0 V300 M1000 0 V300 M1060 0 V300 M1120 0 V300"/>
+  </g>
+  <!-- stylised ear of wheat, the current company mark motif -->
+  <g transform="translate(1015 52)" fill="url(#gold)">
+    <path d="M0 196 C4 130 4 70 0 8 C-4 70 -4 130 0 196Z"/>
+    <g>
+      <ellipse cx="-26" cy="42" rx="13" ry="30" transform="rotate(-38 -26 42)"/>
+      <ellipse cx="26" cy="42" rx="13" ry="30" transform="rotate(38 26 42)"/>
+      <ellipse cx="-30" cy="82" rx="13" ry="32" transform="rotate(-38 -30 82)"/>
+      <ellipse cx="30" cy="82" rx="13" ry="32" transform="rotate(38 30 82)"/>
+      <ellipse cx="-30" cy="124" rx="13" ry="32" transform="rotate(-38 -30 124)"/>
+      <ellipse cx="30" cy="124" rx="13" ry="32" transform="rotate(38 30 124)"/>
+      <ellipse cx="0" cy="18" rx="13" ry="32"/>
+    </g>
+    <path d="M-52 196 Q0 176 52 196 L52 206 Q0 188 -52 206Z" fill="#6B7280"/>
+  </g>
+  <text x="64" y="112" font-family="'Noto Sans', 'Segoe UI', Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="1" fill="#FFFFFF">CONVE<tspan fill="#F5B301">X</tspan></text>
+  <text x="66" y="158" font-family="'Noto Sans', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="6" fill="#D7DBDE">INTERNATIONAL</text>
+  <rect x="66" y="182" width="420" height="6" rx="3" fill="url(#gold)"/>
+  <text x="66" y="228" font-family="'Noto Sans', 'Segoe UI', Arial, sans-serif" font-size="24" fill="#F5B301">Halle S.15</text>
+  <text x="196" y="228" font-family="'Noto Sans', 'Segoe UI', Arial, sans-serif" font-size="24" fill="#B9C0C6">· электромонтаж · шкафы управления · PLC / SPS</text>
+  <rect x="0" y="292" width="1200" height="8" fill="url(#gold)"/>
+</svg>
