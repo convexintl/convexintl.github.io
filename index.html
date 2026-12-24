@@ -9,6 +9,10 @@
 <meta property="og:description" content="Мультяшный Developer: программирование PLC, настройка CPU и IP в монтажных шкафах. Jira, Linear, GitBook.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://convexintl.github.io/">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff2e88">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Developer-колонка электромонтажа Convexintl: программирование и настройка PLC, CPU и IP в монтажных шкафах. Jira, Linear, GitHub Pages.">
 <style>
   *{box-sizing:border-box}
@@ -516,5 +520,6 @@ FU / IO-Link / другое | | | |</pre>
   fxBtn.addEventListener('click',function(){var off=document.body.classList.toggle('no-fx');fxBtn.textContent=off?'▶️':'⏸️';});
 })();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js');});}</script>
 </body>
 </html>
