@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer — PLC · CPU · IP | Convexintl</title>
+<meta name="description" content="Developer-колонка электромонтажа Convexintl: программирование и настройка PLC, CPU и IP в монтажных шкафах. Jira, Linear, GitHub Pages.">
+<style>
+  :root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--text:#16181d;--muted:#5b6270;--line:#dfe3ea;--accent:#0b5fff;--accent-text:#fff}
+  @media (prefers-color-scheme:dark){:root{--bg:#101216;--card:#171a20;--text:#f2f4f8;--muted:#a7aeba;--line:#2a2f3a;--accent:#5b8cff}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  main{max-width:960px;margin:0 auto;padding:40px 20px 56px}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:.35rem 0 .6rem}
+  h2{margin:2.2rem 0 .8rem;font-size:1.35rem}
+  p.lead{font-size:1.15rem;color:var(--muted);max-width:44rem;margin:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:1rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{margin:.1rem 0 .5rem;font-size:1.15rem}
+  .card p,.card li{color:var(--muted)}
+  .card ul{margin:.4rem 0 0;padding-left:1.15rem}
+  .btn{display:inline-block;margin-top:.8rem;padding:.55rem 1rem;border-radius:999px;background:var(--accent);color:var(--accent-text);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+  ol.steps{padding-left:1.3rem;color:var(--muted)}
+  ol.steps li{margin:.35rem 0}
+  ol.steps strong{color:var(--text)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{width:38%}
+  td{color:var(--muted)}
+  tr:last-child th,tr:last-child td{border-bottom:0}
+  .note{border-left:4px solid var(--accent);padding:.6rem 1rem;background:var(--card);border-radius:0 12px 12px 0;color:var(--muted);margin-top:1.4rem}
+  footer{margin-top:3rem;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line);padding-top:1rem;overflow-wrap:anywhere}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Convexintl · Электромонтаж</div>
+  <h1>Developer — PLC · CPU · IP</h1>
+  <p class="lead">Монтажные шкафы содержат PLC, CPU и IP — их нужно программировать и настраивать. Эта страница — вход в Developer-колонку: что настраивается в шкафу, в каком порядке и где живут задачи программистов.</p>
+
+  <h2>Что настраивается в шкафу</h2>
+  <div class="grid">
+    <section class="card">
+      <h3>PLC</h3>
+      <p>Программа управления шкафом.</p>
+      <ul>
+        <li>Тип контроллера и модулей — по схеме проекта</li>
+        <li>Программа и её версия</li>
+        <li>Ревизия схемы, под которую написана программа</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h3>CPU</h3>
+      <p>Процессорный модуль и его конфигурация.</p>
+      <ul>
+        <li>Тип CPU и прошивка</li>
+        <li>Состав модулей ввода/вывода</li>
+        <li>Параметры устройств: частотные преобразователи, HMI, реле безопасности</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h3>IP</h3>
+      <p>Сеть шкафа и адреса устройств.</p>
+      <ul>
+        <li>IP-план проекта: какие устройства в сети</li>
+        <li>Адреса назначаются по проекту и фиксируются в карточке шкафа</li>
+        <li>Проверка связи после включения</li>
+      </ul>
+    </section>
+  </div>
+
+  <h2>Системы колонки Developer</h2>
+  <div class="grid">
+    <section class="card">
+      <h3>Jira</h3>
+      <p>Задачи программистов: программы PLC, настройка CPU и IP, замечания по функциям шкафа.</p>
+      <a class="btn" href="https://convexintl.atlassian.net/jira/">Открыть Jira</a>
+    </section>
+    <section class="card">
+      <h3>Linear</h3>
+      <p>Workspace convexintl, команды De и Ua: задачи и проекты разработки.</p>
+      <a class="btn" href="https://linear.app/convexintl/">Открыть Linear</a>
+    </section>
+    <section class="card">
+      <h3>GitHub Pages</h3>
+      <p>Эта страница Developer. Репозиторий сайта — convexintl/convexintl.github.io.</p>
+      <a class="btn" href="https://github.com/convexintl/convexintl.github.io">Репозиторий на GitHub</a>
+    </section>
+  </div>
+
+  <h2>Путь программной части шкафа</h2>
+  <ol class="steps">
+    <li><strong>Ревизия схемы подтверждена.</strong> Актуальная ревизия берётся из карточки проекта, а не по дате файла.</li>
+    <li><strong>Задача программисту.</strong> Jira или Linear: шкаф, PLC/CPU, функции, IP-план, срок.</li>
+    <li><strong>Программа и параметры.</strong> Версия программы и параметры устройств фиксируются до загрузки.</li>
+    <li><strong>Загрузка и настройка IP.</strong> Адреса — только по IP-плану проекта.</li>
+    <li><strong>Проверка функций.</strong> Включение, входы/выходы, аварийный стоп, HMI, связь по сети.</li>
+    <li><strong>Финальная версия.</strong> Программа, параметры и IP-план уходят в архив проекта вместе с протоколом проверки.</li>
+  </ol>
+
+  <h2>Карточка Developer на каждый шкаф</h2>
+  <table>
+    <tr><th>Проект / шкаф</th><td>Номер проекта и обозначение шкафа</td></tr>
+    <tr><th>Ревизия схемы</th><td>Подтверждённая ревизия, под которую настраивается шкаф</td></tr>
+    <tr><th>PLC / CPU</th><td>Тип контроллера, CPU, модули, прошивка</td></tr>
+    <tr><th>Программа</th><td>Название, версия, дата загрузки, кто загружал</td></tr>
+    <tr><th>Параметры устройств</th><td>Частотные преобразователи, HMI, реле безопасности — значения по проекту</td></tr>
+    <tr><th>IP-план</th><td>Устройства сети и их адреса — в карточке проекта, не на публичной странице</td></tr>
+    <tr><th>Проверка функций</th><td>Дата, результат, замечания и их закрытие</td></tr>
+    <tr><th>Задача</th><td>Ссылка на Jira или Linear</td></tr>
+  </table>
+
+  <p class="note">Реальные IP-адреса, пароли и программы клиентов на этой публичной странице не публикуются. Они живут в карточке проекта и архиве; здесь — только структура работы и ссылки на системы.</p>
+
+  <footer>
+    Convexintl · Developer: <a href="https://convexintl.github.io/">convexintl.github.io</a> ·
+    Jira: <a href="https://convexintl.atlassian.net/jira/">convexintl.atlassian.net/jira/</a> ·
+    Linear: <a href="https://linear.app/convexintl/">linear.app/convexintl/</a>
+  </footer>
+</main>
+</body>
+</html>
