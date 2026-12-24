@@ -67,20 +67,40 @@
   #topBtn{position:fixed;right:16px;bottom:44px;z-index:60;width:56px;height:56px;border-radius:50%;font-size:26px;font-weight:900;background:#ff2e88;color:#fff;border:3px solid #1d1b4b;box-shadow:4px 4px 0 #1d1b4b;cursor:pointer;display:none}
   pre.tpl{background:#1d1b4b;color:#a5f3fc;border:3px solid #1d1b4b;border-radius:16px;padding:14px 16px;overflow:auto;font-size:.92rem;white-space:pre-wrap}
   .copyBtn{font:inherit;font-weight:900;background:#4ade80;color:#1d1b4b;border:3px solid #1d1b4b;border-radius:999px;padding:.45rem 1.1rem;box-shadow:4px 4px 0 #1d1b4b;cursor:pointer}
+
+  .langbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .langbar button{font:inherit;font-weight:900;background:#fff;color:#1d1b4b;border:3px solid #1d1b4b;border-radius:999px;padding:.35rem 1rem;box-shadow:3px 3px 0 #1d1b4b;cursor:pointer}
+  .langbar button.active{background:#ff2e88;color:#fff}
+  .searchbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+  .searchbar input{font:inherit;flex:1;min-width:220px;padding:.6rem 1rem;border:3px solid #1d1b4b;border-radius:999px;box-shadow:4px 4px 0 #1d1b4b;background:#fff;color:#1d1b4b}
+  .searchbar button{font:inherit;font-weight:900;background:#38bdf8;color:#1d1b4b;border:3px solid #1d1b4b;border-radius:999px;padding:.55rem 1.1rem;box-shadow:4px 4px 0 #1d1b4b;cursor:pointer}
+  mark{background:#ffd60a;border-radius:4px;padding:0 2px}
+  @media print{nav.menu,#nightBtn,#topBtn,.bolt,.searchbar,.langbar,.copyBtn,body::before{display:none!important}body{background:#fff}main{padding:10px}.card,table,ol.steps,p.lead,.speech{box-shadow:none}}
 </style>
 </head>
 <body>
 <button id="topBtn" type="button" title="Наверх">⬆️</button>
 <button id="nightBtn" type="button">🌙 Ночная мульт-версия</button>
 <main>
+  <div class="langbar" role="group" aria-label="Language">
+    <button type="button" data-lang="ru" class="active">🇺🇦 RU</button>
+    <button type="button" data-lang="de">🇩🇪 DE</button>
+    <button type="button" data-lang="en">🇬🇧 EN</button>
+  </div>
   <nav class="menu">
-    <a href="#cabinet">🤖 Шкаф</a><a href="#systems">🧰 Системы</a><a href="#tia">🎛️ TIA Portal</a><a href="#stack">🏭 Стек</a><a href="#work">🎨 Работа</a><a href="#path">🛤️ Путь</a><a href="#card">🪪 Карточка</a><a href="#security">🔐 Безопасность</a><a href="#backup">💾 Бэкап</a><a href="#templates">📋 Шаблоны</a><a href="#help">🆘 Помощь</a>
+    <a href="#cabinet">🤖 Шкаф</a><a href="#systems">🧰 Системы</a><a href="#tia">🎛️ TIA Portal</a><a href="#stack">🏭 Стек</a><a href="#work">🎨 Работа</a><a href="#path">🛤️ Путь</a><a href="#card">🪪 Карточка</a><a href="#security">🔐 Безопасность</a><a href="#backup">💾 Бэкап</a><a href="#templates">📋 Шаблоны</a><a href="#help">🆘 Помощь</a><a href="#resources">🌍 Ресурсы</a>
   </nav>
-  <div class="kicker">⭐ Convexintl · Электромонтаж ⭐</div>
-  <div class="hero"><div class="mascot">🧑‍💻</div><div class="speech">Привет! Я мультяшный Developer. Программирую PLC, настраиваю CPU и IP — шкаф оживает! ⚡</div></div>
-  <h1>Developer — PLC · CPU · IP</h1>
-  <p class="lead">Монтажные шкафы содержат PLC, CPU и IP — их нужно программировать и настраивать. Эта страница — вход в Developer-колонку: что настраивается в шкафу, в каком порядке и где живут задачи программистов.</p>
+  <div class="kicker" id="kicker">⭐ Convexintl · Электромонтаж ⭐</div>
+  <div class="hero"><div class="mascot">🧑‍💻</div><div class="speech" id="speech">Привет! Я мультяшный Developer. Программирую PLC, настраиваю CPU и IP — шкаф оживает! ⚡</div></div>
+  <h1 id="pageTitle">Developer — PLC · CPU · IP</h1>
+  <p class="lead" id="lead">Монтажные шкафы содержат PLC, CPU и IP — их нужно программировать и настраивать. Эта страница — вход в Developer-колонку: что настраивается в шкафу, в каком порядке и где живут задачи программистов.</p>
 
+  <div class="searchbar">
+    <input id="pageSearch" type="search" placeholder="🔎 Поиск по странице: PROFINET, LOGO, бэкап…">
+    <button id="searchBtn" type="button">Найти</button>
+    <button id="searchClear" type="button">Сброс</button>
+  </div>
+  <p id="searchInfo" aria-live="polite"></p>
   <h2 id="cabinet">Что настраивается в шкафу</h2>
   <div class="grid">
     <section class="card">
@@ -251,6 +271,8 @@
     <tr><th>Задача</th><td>Ссылка на Jira или Linear</td></tr>
   </table>
 
+  <p><button class="copyBtn" id="printBtn" type="button">🖨️ Печать карточки Developer</button></p>
+
   <h2 id="related">Связанные системы проекта</h2>
   <div class="grid">
     <section class="card"><h3>🗂️ Trello</h3><p>Рабочий проект: доска PM, сборка и проверка шкафа, сроки и замечания.</p></section>
@@ -322,6 +344,14 @@ FU / IO-Link / другое | | | |</pre>
     <li><strong>Не помогло:</strong> задача в Jira/Linear с диагностикой, фото ошибок и версией программы — не гадать на месте.</li>
   </ol>
 
+  <h2 id="resources">🌍 Ресурсы</h2>
+  <div class="grid">
+    <section class="card"><h3>📦 EAC MPIMS</h3><p>Материалы, продукты и склад: компоненты шкафа, остатки и заказы.</p><a class="btn" href="https://sites.google.com/view/convexintl/eac-mpims">Открыть EAC MPIMS</a></section>
+    <section class="card"><h3>🏠 Google Sites Convexintl</h3><p>Сайт Halle S.15 / Convex International, главная — EAC MPIMS.</p><a class="btn" href="https://sites.google.com/view/convexintl">Открыть Google Sites</a></section>
+    <section class="card"><h3>📚 Инструкции GitBook</h3><p>Siemens и Schneider Electric, пример TIA Portal, проверка шкафа, ресурсы.</p><a class="btn" href="https://convexintl.gitbook.io/halle-s.15/">Открыть GitBook</a></section>
+    <section class="card"><h3>🧑‍🏭 Интеграторы PLC</h3><p>Разработка и наладка ПО ПЛК: <a href="https://lprom.com.ua/razrabotka_po">Lprom</a>, <a href="https://chastotnik.ua/ru/u-uslugi-programmirovaniya-kontrollerov">Chastotnik</a>, <a href="https://www.novitech.com.ua/proekty/programmirovanie-i-naladka-plk">Novitech</a>.</p></section>
+  </div>
+
   <p class="note">Реальные IP-адреса, пароли и программы клиентов на этой публичной странице не публикуются. Они живут в карточке проекта и архиве; здесь — только структура работы и ссылки на системы.</p>
 
   <footer>
@@ -329,7 +359,7 @@ FU / IO-Link / другое | | | |</pre>
     Jira: <a href="https://convexintl.atlassian.net/jira/">convexintl.atlassian.net/jira/</a> ·
     Linear: <a href="https://linear.app/convexintl/">linear.app/convexintl/</a> ·
     GitBook: <a href="https://convexintl.gitbook.io/halle-s.15/">convexintl.gitbook.io/halle-s.15/</a>
-  <br>Обновлено: 24.12.2026 · Версия страницы: мульт-Developer, пакет 1</footer>
+  <br>Обновлено: 24.12.2026 · Версия страницы: мульт-Developer, пакет 2</footer>
 </main>
 <script>
 (function(){
@@ -366,6 +396,38 @@ FU / IO-Link / другое | | | |</pre>
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done);}
     else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}
   });});
+
+  var I18N={
+    ru:{k:'⭐ Convexintl · Электромонтаж ⭐',t:'Developer — PLC · CPU · IP',sp:'Привет! Я мультяшный Developer. Программирую PLC, настраиваю CPU и IP — шкаф оживает! ⚡',lead:'Монтажные шкафы содержат PLC, CPU и IP — их нужно программировать и настраивать. Эта страница — вход в Developer-колонку: что настраивается в шкафу, в каком порядке и где живут задачи программистов.'},
+    de:{k:'⭐ Convexintl · Elektroinstallation ⭐',t:'Developer — SPS · CPU · IP',sp:'Hallo! Ich bin der Cartoon-Developer. Ich programmiere die SPS, konfiguriere CPU und IP — der Schaltschrank lebt! ⚡',lead:'Schaltschränke enthalten SPS, CPU und IP — sie müssen programmiert und konfiguriert werden. Diese Seite ist der Einstieg in die Developer-Spalte: was im Schrank eingestellt wird, in welcher Reihenfolge und wo die Aufgaben der Programmierer leben.'},
+    en:{k:'⭐ Convexintl · Electrical Installation ⭐',t:'Developer — PLC · CPU · IP',sp:'Hi! I am the cartoon Developer. I program the PLC, configure CPU and IP — the cabinet comes alive! ⚡',lead:'Control cabinets contain a PLC, CPU and IP — they must be programmed and configured. This page is the entry to the Developer column: what is configured in the cabinet, in what order, and where programmer tasks live.'}
+  };
+  function setLang(l){var d=I18N[l]||I18N.ru;
+    document.getElementById('kicker').textContent=d.k;
+    document.getElementById('pageTitle').textContent=d.t;
+    document.getElementById('speech').textContent=d.sp;
+    document.getElementById('lead').textContent=d.lead;
+    document.querySelectorAll('.langbar button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===l);});
+    try{localStorage.setItem('cartoon-lang',l);}catch(e){}}
+  document.querySelectorAll('.langbar button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'));});});
+  try{setLang(localStorage.getItem('cartoon-lang')||'ru');}catch(e){}
+  var marks=[];
+  function clearMarks(){marks.forEach(function(m){var t=document.createTextNode(m.textContent);m.parentNode.replaceChild(t,m);});marks=[];document.getElementById('searchInfo').textContent='';}
+  function doSearch(){clearMarks();var q=document.getElementById('pageSearch').value.trim().toLowerCase();if(!q)return;
+    var walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+      var p=n.parentNode;if(p&&(p.tagName==='SCRIPT'||p.tagName==='STYLE'||p.tagName==='BUTTON'||p.tagName==='INPUT'))return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.toLowerCase().indexOf(q)>-1?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+    var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(function(n){var idx=n.nodeValue.toLowerCase().indexOf(q);if(idx<0)return;
+      var after=n.splitText(idx);after.splitText(q.length);
+      var m=document.createElement('mark');m.textContent=after.nodeValue;after.parentNode.replaceChild(m,after);marks.push(m);});
+    document.getElementById('searchInfo').textContent=marks.length?('🔎 Найдено совпадений: '+marks.length):'😕 Ничего не найдено';
+    if(marks.length)marks[0].scrollIntoView({behavior:'smooth',block:'center'});}
+  document.getElementById('searchBtn').addEventListener('click',doSearch);
+  document.getElementById('pageSearch').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+  document.getElementById('searchClear').addEventListener('click',function(){document.getElementById('pageSearch').value='';clearMarks();});
+  document.getElementById('printBtn').addEventListener('click',function(){window.print();});
 })();
 </script>
 </body>
